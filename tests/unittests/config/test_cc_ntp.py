@@ -159,6 +159,10 @@ class TestNtp:
             confpath
         )
 
+    def test_generate_server_names_navix(self):
+        """Navix defaults to the single name of its NTP pool vendor zone."""
+        assert ["navix.pool.ntp.org"] == cc_ntp.generate_server_names("navix")
+
     def test_defaults_pools_empty_lists_sles(self, tmpdir, caplog):
         """write_ntp_config_template defaults opensuse pools upon empty config.
 
