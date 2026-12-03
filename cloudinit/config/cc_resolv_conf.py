@@ -30,6 +30,7 @@ meta: MetaSchema = {
         "azurelinux",
         "fedora",
         "mariner",
+        "navix",
         "opensuse",
         "opensuse-leap",
         "opensuse-microos",
