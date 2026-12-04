@@ -159,6 +159,20 @@ class TestNtp:
             confpath
         )
 
+    @pytest.mark.parametrize(
+        "distro,expected",
+        (
+            ("ubuntu", [f"{x}.ubuntu.pool.ntp.org" for x in range(4)]),
+            ("sles", [f"{x}.opensuse.pool.ntp.org" for x in range(4)]),
+            ("alpine", [f"{x}.pool.ntp.org" for x in range(4)]),
+            ("eurolinux", [f"{x}.pool.ntp.org" for x in range(4)]),
+            ("navix", ["navix.pool.ntp.org"]),
+        ),
+    )
+    def test_generate_server_names(self, distro, expected):
+        """Default pool names follow each distro's NTP pool vendor zone."""
+        assert expected == cc_ntp.generate_server_names(distro)
+
     def test_defaults_pools_empty_lists_sles(self, tmpdir, caplog):
         """write_ntp_config_template defaults opensuse pools upon empty config.
 
