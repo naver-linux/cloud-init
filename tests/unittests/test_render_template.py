@@ -20,6 +20,7 @@ DISTRO_VARIANTS = [
     "freebsd",
     "gentoo",
     "mariner",
+    "navix",
     "netbsd",
     "openbsd",
     "photon",
@@ -94,6 +95,7 @@ class TestRenderCloudCfg:
         default_user_exceptions = {
             "amazon": "ec2-user",
             "azurelinux": "azureuser",
+            "navix": "cloud-user",
             "rhel": "cloud-user",
             "centos": "cloud-user",
             "raspberry-pi-os": "pi",

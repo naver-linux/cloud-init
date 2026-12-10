@@ -62,6 +62,7 @@ DISTRO_FAMILY = {
     "cloudlinux": "rhel",
     "fedora": "rhel",
     "mariner": "rhel",
+    "navix": "rhel",
     "opensuse-microos": "opensuse",
     "opensuse-tumbleweed": "opensuse",
     "opensuse-leap": "opensuse",

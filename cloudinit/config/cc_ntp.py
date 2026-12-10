@@ -36,6 +36,7 @@ distros = [
     "freebsd",
     "mariner",
     "miraclelinux",
+    "navix",
     "openbsd",
     "openeuler",
     "OpenCloudOS",
@@ -247,7 +248,7 @@ DISTRO_CLIENT_CONFIG: Dict[str, Dict] = {
 for distro in ("opensuse-microos", "opensuse-tumbleweed", "opensuse-leap"):
     DISTRO_CLIENT_CONFIG[distro] = DISTRO_CLIENT_CONFIG["opensuse"]
 
-for distro in ("almalinux", "cloudlinux", "rocky"):
+for distro in ("almalinux", "cloudlinux", "navix", "rocky"):
     DISTRO_CLIENT_CONFIG[distro] = DISTRO_CLIENT_CONFIG["rhel"]
 
 for distro in ("sle_hpc", "sle-micro"):
@@ -379,6 +380,10 @@ def generate_server_names(distro):
         # Alpine-specific pool (i.e. x.alpine.pool.ntp.org) does not exist
         # so use general x.pool.ntp.org instead. The same applies to EuroLinux
         pool_distro = ""
+    elif distro == "navix":
+        # The Navix vendor zone has no numbered sub-zones
+        # (i.e. x.navix.pool.ntp.org does not exist), only navix.pool.ntp.org
+        return ["navix.pool.ntp.org"]
 
     for x in range(NR_POOL_SERVERS):
         names.append(

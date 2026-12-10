@@ -30,6 +30,7 @@ DISTRO_PKG_TYPE_MAP = {
     "centos": "redhat",
     "eurolinux": "redhat",
     "miraclelinux": "redhat",
+    "navix": "redhat",
     "freebsd": "freebsd",
     "openbsd": "openbsd",
     "fedora": "fedora",
